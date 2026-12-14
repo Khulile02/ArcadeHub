@@ -1,0 +1,691 @@
+/* ==========================================
+   ARCADEHUB - DESIGN SYSTEM
+========================================== */
+
+.arcade-welcome {
+  --arcade-background: #f5f7fa;
+  --arcade-surface: #ffffff;
+  --arcade-primary: #234762;
+  --arcade-secondary: #365d78;
+  --arcade-green: #43816b;
+  --arcade-light-green: #e8f1ec;
+  --arcade-light-blue: #eaf0f5;
+  --arcade-text: #243747;
+  --arcade-muted: #64748b;
+  --arcade-border: #dce3e9;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+
+  background: var(--arcade-background);
+  color: var(--arcade-text);
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  text-align: left;
+}
+
+.arcade-welcome *,
+.arcade-welcome *::before,
+.arcade-welcome *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+.arcade-background,
+.arcade-glow,
+.arcade-grid {
+  display: none;
+}
+
+/* ==========================================
+   PAGE LAYOUT
+========================================== */
+
+.arcade-welcome-content {
+  width: 90%;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.welcome-navbar {
+  min-height: 78px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  border-bottom: 1px solid var(--arcade-border);
+}
+
+.arcade-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--arcade-primary);
+
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.arcade-brand-icon {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--arcade-primary);
+  color: #ffffff;
+
+  border-radius: 10px;
+}
+
+.brand-accent {
+  color: var(--arcade-green);
+}
+
+.arcade-availability {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 14px;
+
+  background: var(--arcade-surface);
+  color: var(--arcade-muted);
+
+  border: 1px solid var(--arcade-border);
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.availability-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--arcade-green);
+}
+
+/* ==========================================
+   WELCOME SECTION
+========================================== */
+
+.arcade-welcome-card {
+  width: 100%;
+  max-width: 900px;
+
+  margin: auto;
+  padding: 40px 0 50px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  animation: welcome-appear 0.4s ease-out both;
+}
+
+@keyframes welcome-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   CONTROLLER ILLUSTRATION
+========================================== */
+
+.arcade-illustration {
+  position: relative;
+
+  width: 320px;
+  height: 205px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 25px;
+}
+
+.arcade-orbit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-outer {
+  width: 205px;
+  height: 205px;
+
+  background: #e5edf2;
+  border: 1px solid #dce5ec;
+}
+
+.orbit-inner {
+  width: 165px;
+  height: 165px;
+
+  border: 1px solid #cad9e3;
+}
+
+.arcade-controller {
+  position: relative;
+  z-index: 1;
+
+  width: 235px;
+
+  transform: rotate(-9deg);
+
+  filter: drop-shadow(0 12px 12px rgba(35, 71, 98, 0.15));
+
+  transition: transform 0.25s ease;
+}
+
+.arcade-controller:hover {
+  transform: rotate(-5deg) translateY(-4px);
+}
+
+.arcade-controller svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Override existing SVG colours */
+
+.arcade-controller #controller-gradient stop:first-child {
+  stop-color: #365d78;
+}
+
+.arcade-controller #controller-gradient stop:last-child {
+  stop-color: #234762;
+}
+
+.arcade-controller svg path {
+  stroke: #19364c;
+}
+
+.arcade-controller svg rect[fill="#17112f"] {
+  fill: #142b40;
+}
+
+.arcade-controller svg rect[fill="#ddd6fe"] {
+  fill: #a7bdcd;
+}
+
+.arcade-controller svg circle[fill="#ddd6fe"] {
+  fill: #85b5a0;
+}
+
+.arcade-controller svg circle[fill="#38bdf8"] {
+  fill: #c2d7df;
+}
+
+.arcade-controller svg circle[fill="#f472b6"] {
+  fill: #43816b;
+}
+
+.arcade-controller svg circle[fill="#86efac"] {
+  fill: #85b5a0;
+}
+
+.arcade-star {
+  display: none;
+}
+
+/* ==========================================
+   INTRODUCTION
+========================================== */
+
+.arcade-introduction {
+  width: 100%;
+  text-align: center;
+}
+
+.arcade-eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+
+  color: var(--arcade-green);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.arcade-welcome-title {
+  margin: 0;
+
+  color: var(--arcade-primary);
+
+  font-size: clamp(45px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+.arcade-welcome-title span {
+  display: inline-block;
+
+  color: var(--arcade-green);
+
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.arcade-welcome-description {
+  max-width: 580px;
+  margin: 22px auto 0;
+
+  color: var(--arcade-muted);
+
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   FEATURE CARDS
+========================================== */
+
+.arcade-features {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  margin-top: 35px;
+}
+
+.arcade-feature-card {
+  position: relative;
+
+  padding: 25px 18px;
+
+  text-align: center;
+
+  background: var(--arcade-surface);
+
+  border: 1px solid var(--arcade-border);
+  border-radius: 12px;
+
+  box-shadow: 0 3px 8px rgba(35, 71, 98, 0.03);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.arcade-feature-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #a6b9c8;
+
+  box-shadow: 0 8px 20px rgba(35, 71, 98, 0.07);
+}
+
+.arcade-feature-icon {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 0 auto 15px;
+
+  color: var(--arcade-primary);
+  background: var(--arcade-light-blue);
+
+  border-radius: 10px;
+}
+
+.arcade-feature-card:nth-child(2) .arcade-feature-icon {
+  color: var(--arcade-green);
+  background: var(--arcade-light-green);
+}
+
+.arcade-feature-card h3 {
+  margin: 0 0 8px;
+
+  color: var(--arcade-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.arcade-feature-card p {
+  margin: 0;
+
+  color: var(--arcade-muted);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   START BUTTON
+========================================== */
+
+.arcade-action {
+  width: 100%;
+  max-width: 420px;
+
+  margin-top: 30px;
+
+  text-align: center;
+}
+
+.arcade-start-button {
+  position: relative;
+
+  width: 100%;
+  min-height: 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 15px 25px;
+
+  background: var(--arcade-primary);
+  color: #ffffff;
+
+  border: 1px solid var(--arcade-primary);
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(35, 71, 98, 0.12);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.arcade-start-button:hover {
+  background: var(--arcade-secondary);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 7px 18px rgba(35, 71, 98, 0.18);
+}
+
+.arcade-start-button:active {
+  transform: scale(0.98);
+}
+
+.arcade-start-button:focus-visible {
+  outline: 3px solid var(--arcade-green);
+  outline-offset: 4px;
+}
+
+.arcade-button-arrow {
+  position: absolute;
+  right: 20px;
+
+  font-size: 21px;
+
+  transition: transform 0.2s ease;
+}
+
+.arcade-start-button:hover .arcade-button-arrow {
+  transform: translateX(4px);
+}
+
+.arcade-action-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin-top: 16px;
+
+  color: var(--arcade-muted);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.arcade-action-note span {
+  color: var(--arcade-green);
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.arcade-welcome-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  min-height: 65px;
+  padding: 18px 0;
+
+  border-top: 1px solid var(--arcade-border);
+
+  color: var(--arcade-muted);
+  font-size: 12px;
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 768px) {
+  .arcade-welcome-content {
+    width: 92%;
+  }
+
+  .arcade-welcome-card {
+    padding: 30px 0 40px;
+  }
+
+  .arcade-welcome-title {
+    font-size: clamp(42px, 8vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .arcade-illustration {
+    height: 185px;
+  }
+
+  .orbit-outer {
+    width: 180px;
+    height: 180px;
+  }
+
+  .orbit-inner {
+    width: 140px;
+    height: 140px;
+  }
+
+  .arcade-controller {
+    width: 205px;
+  }
+
+  .arcade-features {
+    gap: 12px;
+  }
+
+  .arcade-feature-card {
+    padding: 20px 12px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 480px) {
+  .welcome-navbar {
+    min-height: 70px;
+  }
+
+  .arcade-brand {
+    font-size: 20px;
+    gap: 8px;
+  }
+
+  .arcade-brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .arcade-availability {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .arcade-welcome-card {
+    padding: 25px 0 35px;
+  }
+
+  .arcade-illustration {
+    width: 260px;
+    height: 165px;
+    margin-bottom: 20px;
+  }
+
+  .orbit-outer {
+    width: 165px;
+    height: 165px;
+  }
+
+  .orbit-inner {
+    width: 130px;
+    height: 130px;
+  }
+
+  .arcade-controller {
+    width: 185px;
+  }
+
+  .arcade-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .arcade-welcome-title {
+    font-size: 45px;
+    letter-spacing: -1.8px;
+  }
+
+  .arcade-welcome-description {
+    padding: 0 8px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .arcade-features {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .arcade-feature-card {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 14px;
+
+    padding: 16px;
+
+    text-align: left;
+  }
+
+  .arcade-feature-icon {
+    grid-row: span 2;
+
+    width: 42px;
+    height: 42px;
+
+    margin: auto 0;
+  }
+
+  .arcade-feature-card h3 {
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  .arcade-feature-card p {
+    font-size: 12px;
+  }
+
+  .arcade-action {
+    margin-top: 25px;
+  }
+
+  .arcade-action-note {
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .arcade-welcome-footer {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+    font-size: 11px;
+    text-align: center;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade-welcome *,
+  .arcade-welcome *::before,
+  .arcade-welcome *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

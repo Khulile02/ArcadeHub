@@ -1,0 +1,703 @@
+/* ==========================================
+   ARCADEHUB — GLOBAL DESIGN SYSTEM
+========================================== */
+
+:root {
+  --color-primary: #234762;
+  --color-primary-hover: #365d78;
+  --color-secondary: #43816b;
+
+  --color-background: #f5f7fa;
+  --color-surface: #ffffff;
+
+  --color-light-blue: #eaf0f5;
+  --color-light-green: #e8f1ec;
+
+  --color-text: #243747;
+  --color-text-muted: #64748b;
+  --color-border: #dce3e9;
+
+  --color-success: #326d56;
+  --color-error: #a34d4d;
+
+  --font-family:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+
+  --radius-small: 6px;
+  --radius-medium: 9px;
+  --radius-large: 14px;
+
+  --shadow-small: 0 2px 6px rgba(35, 71, 98, 0.04);
+  --shadow-medium: 0 6px 18px rgba(35, 71, 98, 0.08);
+
+  /* GLOBAL SPACING */
+
+  --page-top-spacing: 10px;
+  --navbar-height: 60px;
+  --header-spacing: 15px;
+  --hero-height: 180px;
+
+  color-scheme: light;
+
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  display: block;
+
+  background: var(--color-background);
+  color: var(--color-text);
+
+  font-family: var(--font-family);
+  line-height: 1.5;
+}
+
+#root {
+  display: block;
+  max-width: none;
+  min-height: 100vh;
+  text-align: left;
+}
+
+/* ==========================================
+   MAIN APPLICATION
+========================================== */
+
+.arcade-app {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--color-background);
+}
+
+/* ==========================================
+   PAGE CONTAINERS
+========================================== */
+
+.arcade-app
+  :is(
+    .arcade-welcome,
+    .arcade-hub,
+    .arcade-quiz,
+    .arcade-memory,
+    .arcade-treasure,
+    .arcade-snake
+  ) {
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+}
+
+.arcade-app
+  :is(
+    .arcade-welcome-content,
+    .hub-layout,
+    .quiz-layout,
+    .mm-layout,
+    .th-layout,
+    .snake-layout
+  ) {
+  margin: 0 auto;
+  padding-top: 0;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.arcade-app
+  :is(
+    .welcome-navbar,
+    .hub-navbar,
+    .quiz-navbar,
+    .mm-navbar,
+    .th-navbar,
+    .snake-navbar
+  ) {
+  min-height: var(--navbar-height);
+
+  margin-top: 0;
+  padding: 8px 0;
+}
+
+.arcade-app :is(.arcade-brand-icon, .hub-brand-icon) {
+  width: 36px;
+  height: 36px;
+}
+
+/* ==========================================
+   WELCOME PAGE
+========================================== */
+
+.arcade-app .arcade-welcome-card {
+  margin: 0 auto;
+
+  padding: 18px 0 25px;
+
+  max-width: 950px;
+}
+
+/* Smaller controller illustration */
+
+.arcade-app .arcade-illustration {
+  width: 260px;
+  height: 145px;
+
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.arcade-app .arcade-illustration .orbit-outer {
+  width: 145px;
+  height: 145px;
+}
+
+.arcade-app .arcade-illustration .orbit-inner {
+  width: 115px;
+  height: 115px;
+}
+
+.arcade-app .arcade-controller {
+  width: 180px;
+}
+
+/* Welcome heading */
+
+.arcade-app .arcade-eyebrow {
+  margin-bottom: 10px;
+
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.arcade-app .arcade-welcome-title {
+  margin: 0;
+
+  font-size: clamp(32px, 4vw, 58px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+/* Keep heading on one line on desktop */
+
+@media (min-width: 769px) {
+  .arcade-app .arcade-welcome-title br {
+    display: none;
+  }
+
+  .arcade-app .arcade-welcome-title > span {
+    margin-left: 0.22em;
+  }
+}
+
+.arcade-app .arcade-welcome-description {
+  max-width: 650px;
+  margin: 12px auto 0;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Feature cards */
+
+.arcade-app .arcade-features {
+  margin-top: 22px;
+  gap: 12px;
+}
+
+.arcade-app .arcade-feature-card {
+  padding: 18px 15px;
+}
+
+.arcade-app .arcade-feature-icon {
+  width: 38px;
+  height: 38px;
+
+  margin-bottom: 10px;
+}
+
+.arcade-app .arcade-feature-card h3 {
+  font-size: 14px;
+}
+
+.arcade-app .arcade-feature-card p {
+  font-size: 12px;
+}
+
+/* Start button */
+
+.arcade-app .arcade-action {
+  margin-top: 20px;
+}
+
+.arcade-app .arcade-start-button {
+  min-height: 48px;
+  padding: 12px 20px;
+}
+
+.arcade-app .arcade-action-note {
+  margin-top: 10px;
+}
+
+.arcade-app .arcade-welcome-footer {
+  min-height: 50px;
+
+  margin-top: auto;
+  padding: 12px 0;
+}
+
+/* ==========================================
+   GAME HUB
+========================================== */
+
+.arcade-app .hub-hero {
+  min-height: var(--hero-height);
+
+  margin-top: var(--page-top-spacing);
+  padding: 22px 28px;
+}
+
+.arcade-app .hub-hero h1 {
+  font-size: clamp(26px, 3vw, 38px);
+  margin-bottom: 10px;
+}
+
+.arcade-app .hub-hero-art {
+  height: 145px;
+  transform: scale(0.8);
+}
+
+.arcade-app .hub-eyebrow {
+  margin-bottom: 8px;
+}
+
+.arcade-app .hub-hero-info {
+  margin-top: 12px;
+}
+
+.arcade-app .hub-statistics {
+  margin-top: 14px;
+}
+
+.arcade-app .hub-progress-card {
+  margin-top: 12px;
+  padding: 14px 18px;
+}
+
+.arcade-app .hub-library {
+  margin-top: 24px;
+}
+
+.arcade-app .hub-section-heading {
+  margin-bottom: 14px;
+}
+
+.arcade-app .hub-toolbar {
+  margin-bottom: 12px;
+}
+
+.arcade-app .hub-game-cover {
+  height: 150px;
+}
+
+/* ==========================================
+   GAME PAGE HEADERS
+========================================== */
+
+.arcade-app
+  :is(.quiz-page-header, .mm-page-header, .th-page-header, .snake-page-header) {
+  margin: var(--page-top-spacing) 0 var(--header-spacing);
+
+  padding: 0;
+}
+
+.arcade-app
+  :is(.quiz-page-header, .mm-page-header, .th-page-header, .snake-page-header)
+  h1 {
+  margin-bottom: 6px;
+
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.2;
+}
+
+.arcade-app
+  :is(.quiz-page-header, .mm-page-header, .th-page-header, .snake-page-header)
+  p {
+  font-size: 13px;
+}
+
+.arcade-app :is(.quiz-eyebrow, .mm-eyebrow, .th-eyebrow, .snake-eyebrow) {
+  margin-bottom: 6px;
+  font-size: 10px;
+}
+
+.arcade-app
+  :is(.quiz-header-icon, .mm-header-icon, .th-header-icon, .snake-header-icon) {
+  width: 50px;
+  height: 50px;
+}
+
+.arcade-app
+  :is(.quiz-header-icon, .mm-header-icon, .th-header-icon, .snake-header-icon)
+  svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+.arcade-app
+  :is(
+    .hub-statistics,
+    .quiz-statistics,
+    .mm-statistics,
+    .th-statistics,
+    .snake-statistics
+  ) {
+  gap: 12px;
+}
+
+.arcade-app
+  :is(
+    .hub-stat-card,
+    .quiz-stat-card,
+    .mm-stat-card,
+    .th-stat-card,
+    .snake-stat-card
+  ) {
+  min-height: 80px;
+  padding: 14px;
+  gap: 10px;
+}
+
+.arcade-app
+  :is(
+    .hub-stat-icon,
+    .quiz-stat-icon,
+    .mm-stat-icon,
+    .th-stat-icon,
+    .snake-stat-icon
+  ) {
+  width: 36px;
+  height: 36px;
+}
+
+.arcade-app
+  :is(
+    .hub-stat-value,
+    .quiz-stat-info strong,
+    .mm-stat-content strong,
+    .th-stat-content strong,
+    .snake-stat-content strong
+  ) {
+  font-size: 23px;
+}
+
+/* ==========================================
+   GAME INTRODUCTIONS
+========================================== */
+
+.arcade-app :is(.quiz-intro-banner, .mm-intro-banner, .th-intro-banner) {
+  min-height: 165px;
+  padding: 22px;
+}
+
+.arcade-app :is(.quiz-intro-body, .mm-intro-body, .th-intro-body) {
+  padding: 20px;
+}
+
+/* ==========================================
+   GAME PROGRESS
+========================================== */
+
+.arcade-app
+  :is(.quiz-progress-section, .mm-progress-section, .th-progress-section) {
+  margin: 15px 0;
+}
+
+.arcade-app .snake-statistics {
+  margin-bottom: 14px;
+}
+
+/* ==========================================
+   GAME PANELS
+========================================== */
+
+.arcade-app
+  :is(.quiz-question-card, .mm-game-panel, .th-game-panel, .snake-game-panel) {
+  padding: 20px;
+}
+
+.arcade-app :is(.mm-board-header, .th-board-header, .snake-board-header) {
+  margin-bottom: 14px;
+}
+
+.arcade-app .snake-board-wrapper {
+  max-width: 500px;
+}
+
+/* ==========================================
+   TYPOGRAPHY
+========================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+
+  font-family: inherit;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================
+   BUTTONS AND INPUTS
+========================================== */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  vertical-align: middle;
+}
+
+/* ==========================================
+   FLOATING MUSIC PLAYER
+========================================== */
+
+.top-music-wrap {
+  position: fixed;
+
+  right: 20px;
+  bottom: 20px;
+
+  z-index: 9999;
+
+  margin: 0;
+}
+
+/* ==========================================
+   TEXT SELECTION
+========================================== */
+
+::selection {
+  background: #d2e6dc;
+  color: var(--color-primary);
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf1f4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8c6d1;
+  border-radius: 10px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+  :root {
+    --page-top-spacing: 8px;
+    --navbar-height: 54px;
+    --header-spacing: 12px;
+    --hero-height: 145px;
+  }
+
+  .arcade-app .arcade-welcome-card {
+    padding: 12px 0 25px;
+  }
+
+  .arcade-app .arcade-illustration {
+    height: 115px;
+    margin-bottom: 12px;
+  }
+
+  .arcade-app .arcade-illustration .orbit-outer {
+    width: 115px;
+    height: 115px;
+  }
+
+  .arcade-app .arcade-illustration .orbit-inner {
+    width: 90px;
+    height: 90px;
+  }
+
+  .arcade-app .arcade-controller {
+    width: 150px;
+  }
+
+  .arcade-app .arcade-welcome-title {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .arcade-app .arcade-welcome-description {
+    font-size: 12px;
+  }
+
+  .arcade-app .arcade-features {
+    margin-top: 16px;
+    gap: 8px;
+  }
+
+  .arcade-app .arcade-feature-card {
+    padding: 12px;
+  }
+
+  .arcade-app .arcade-action {
+    margin-top: 16px;
+  }
+
+  .arcade-app .hub-hero {
+    padding: 20px;
+  }
+
+  .arcade-app
+    :is(
+      .hub-stat-card,
+      .quiz-stat-card,
+      .mm-stat-card,
+      .th-stat-card,
+      .snake-stat-card
+    ) {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .arcade-app
+    :is(
+      .quiz-question-card,
+      .mm-game-panel,
+      .th-game-panel,
+      .snake-game-panel
+    ) {
+    padding: 12px;
+  }
+
+  .arcade-app :is(.quiz-intro-banner, .mm-intro-banner, .th-intro-banner) {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .top-music-wrap {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .arcade-app {
+    padding-bottom: 85px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

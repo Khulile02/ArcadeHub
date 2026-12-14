@@ -1,0 +1,20 @@
+/* src/app/layout/layout.css */
+
+.experience-wrapper {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* This ensures music stays top-right on every page */
+.music-player-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+/* Content padding so nothing hides under music */
+.experience-content {
+  padding-top: 80px;
+}

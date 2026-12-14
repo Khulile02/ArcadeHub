@@ -1,0 +1,295 @@
+/* ===== GLOBAL RESET ===== */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* ===== OLD BACKGROUND + FULLSCREEN CENTER ===== */
+.game-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  /* old background (the one you had originally) */
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+
+  color: white;
+}
+
+/* ===== HEADER: CENTER TITLE + SUBTITLE ===== */
+.game-header {
+  width: 100%;
+  padding: 34px 18px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.game-header > div {
+  max-width: 900px;
+}
+
+.game-title {
+  font-size: 42px;
+  margin: 0 0 10px 0;
+}
+
+.game-subtitle {
+  margin: 0;
+  opacity: 0.85;
+}
+
+/* ===== CENTER MAIN CONTENT ===== */
+.envelope-container {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 26px 18px 40px;
+  box-sizing: border-box;
+}
+
+/* ===== ENVELOPE BUTTON ===== */
+.envelope-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: white;
+  margin: 0 auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope {
+  width: 380px;
+  height: 260px;
+  background: #ffffff20;
+  border-radius: 20px;
+  position: relative;
+  border: 1px solid #ffffff40;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+  transition: transform 0.25s ease;
+}
+
+.envelope-btn:hover .envelope {
+  transform: scale(1.06);
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 130px;
+  background: linear-gradient(135deg, #ff4d8d, #8c62ff);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+/* ===== HEART ===== */
+.heart {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: rgba(255, 77, 109, 0.95);
+  text-shadow: 0 8px 16px rgba(0,0,0,0.35);
+  font-size: 40px;
+
+  transition: transform 140ms ease, filter 140ms ease;
+  touch-action: manipulation;
+}
+
+.heart::before {
+  content: "";
+  position: absolute;
+  inset: -13px;
+  background: transparent;
+}
+
+/* centered heart */
+.heart--center {
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+}
+
+.envelope-btn:hover .heart--center {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+.envelope-btn:active .heart--center {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+
+/* ===== NOTE CARD (AUTO-RESIZE) ===== */
+.note-card {
+  position: relative;
+  background: #ffffff10;
+  border: 1px solid #ffffff30;
+  padding: 34px;
+  border-radius: 22px;
+
+  /* KEY: remove fixed min-height so it grows/shrinks with content */
+  min-height: unset;
+
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* This makes the container feel “content-sized” while still looking good */
+.note-text {
+  white-space: pre-wrap;
+  text-align: left;
+  font-size: 18px;
+  line-height: 1.7;
+
+  /* Helps the box size feel natural */
+  margin: 0;
+}
+
+/* ===== CURSOR ===== */
+.cursor {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+  position: relative;
+  height: 180px;
+  margin-top: 30px;
+}
+
+.yes {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  background: #ff4d8d;
+  border: none;
+  padding: 16px 26px;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(255,77,141,0.5);
+}
+
+.no {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #ffffff20;
+  border: 1px solid #ffffff50;
+  padding: 16px 26px;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+/* ===== POPUPS ===== */
+.popup {
+  position: absolute;
+  background: #000000cc;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  animation: floatUp 1.5s ease forwards;
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(10px); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+
+/* ===== SUCCESS / BACK ===== */
+.success {
+  margin-top: 24px;
+}
+
+.back {
+  margin-top: 22px;
+  background: transparent;
+  border: none;
+  color: #ddd;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .envelope {
+    width: 320px;
+    height: 230px;
+  }
+
+  .note-card {
+    padding: 24px;
+  }
+
+  .game-title {
+    font-size: 32px;
+  }
+}
+/* ===== FLOATING HUB BUTTON ===== */
+.hub-floating {
+  position: fixed;
+  top: 28px;
+  left: 28px;
+
+  padding: 12px 20px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  transition: all 0.2s ease;
+
+  z-index: 50;
+}
+
+.hub-floating:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+}
+
+.hub-floating:active {
+  transform: translateY(0);
+}

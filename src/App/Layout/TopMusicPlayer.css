@@ -1,0 +1,395 @@
+/* ==========================================
+   ARCADEHUB — FLOATING MUSIC PLAYER
+========================================== */
+
+.top-music-wrap {
+  --music-primary: #234762;
+  --music-primary-hover: #365d78;
+  --music-green: #43816b;
+  --music-light-green: #e8f1ec;
+  --music-light-blue: #eaf0f5;
+  --music-border: #dce3e9;
+  --music-muted: #64748b;
+
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+
+  width: 330px;
+  max-width: calc(100vw - 32px);
+
+  margin: 0;
+  padding: 0;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  text-align: left;
+}
+
+.top-music-wrap *,
+.top-music-wrap *::before,
+.top-music-wrap *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   PLAYER CONTAINER
+========================================== */
+
+.top-music {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 11px 12px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--music-border);
+  border-radius: 10px;
+
+  box-shadow: 0 3px 12px rgba(35, 71, 98, 0.08);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.top-music:hover {
+  border-color: #a6b9c8;
+
+  box-shadow: 0 5px 16px rgba(35, 71, 98, 0.12);
+}
+
+/* ==========================================
+   MUSIC ICON
+========================================== */
+
+.top-music-icon {
+  width: 39px;
+  height: 39px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--music-light-blue);
+  color: var(--music-primary);
+
+  border-radius: 8px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.top-music.is-playing .top-music-icon {
+  background: var(--music-light-green);
+  color: var(--music-green);
+}
+
+/* ==========================================
+   TRACK INFORMATION
+========================================== */
+
+.top-music-text {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.top-music-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--music-muted);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.top-music-status {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  background: #a9b3bd;
+
+  border-radius: 50%;
+}
+
+.top-music-status.active {
+  background: var(--music-green);
+}
+
+.top-music-track {
+  overflow: hidden;
+
+  color: var(--music-primary);
+
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.top-music-artist {
+  display: block;
+
+  overflow: hidden;
+
+  color: var(--music-muted);
+
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.3;
+
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-music-artist:hover {
+  color: var(--music-green);
+  text-decoration: underline;
+}
+
+/* ==========================================
+   PLAYBACK CONTROLS
+========================================== */
+
+.top-music-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  flex-shrink: 0;
+}
+
+.top-music-btn {
+  width: 32px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  background: transparent;
+  color: var(--music-primary);
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.top-music-btn:hover {
+  background: var(--music-light-blue);
+  color: var(--music-primary-hover);
+}
+
+.top-music-btn:active {
+  transform: scale(0.95);
+}
+
+.top-music-btn:focus-visible {
+  outline: 2px solid var(--music-green);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   MAIN PLAY BUTTON
+========================================== */
+
+.top-music-btn.music-play-btn {
+  width: 37px;
+  height: 37px;
+
+  background: var(--music-primary);
+  color: #ffffff;
+
+  border-radius: 50%;
+}
+
+.top-music-btn.music-play-btn:hover {
+  background: var(--music-green);
+}
+
+/* ==========================================
+   LOADING SPINNER
+========================================== */
+
+.music-loading-spinner {
+  width: 17px;
+  height: 17px;
+
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+
+  border-radius: 50%;
+
+  animation: music-spin 0.7s linear infinite;
+}
+
+@keyframes music-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   HIDDEN AUDIO
+========================================== */
+
+.top-music audio {
+  display: none;
+}
+
+/* ==========================================
+   FLOATING ERROR MESSAGE
+
+   Absolute positioning ensures errors
+   never push the page content.
+========================================== */
+
+.top-music-error {
+  position: absolute;
+
+  right: 0;
+  bottom: calc(100% + 8px);
+
+  width: 100%;
+
+  padding: 10px 12px;
+
+  background: #ffffff;
+  color: #a34d4d;
+
+  border: 1px solid #e6c5c5;
+  border-left: 3px solid #a34d4d;
+  border-radius: 7px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 768px) {
+  .top-music-wrap {
+    right: 16px;
+    bottom: 16px;
+
+    width: 320px;
+  }
+
+  .top-music {
+    gap: 9px;
+    padding: 10px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .top-music-wrap {
+    right: 12px;
+
+    bottom: max(12px, env(safe-area-inset-bottom));
+
+    width: 305px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .top-music {
+    gap: 8px;
+    padding: 9px;
+
+    border-radius: 8px;
+  }
+
+  .top-music-icon {
+    width: 33px;
+    height: 33px;
+  }
+
+  .top-music-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .top-music-title {
+    font-size: 8px;
+  }
+
+  .top-music-track {
+    font-size: 12px;
+  }
+
+  .top-music-artist {
+    font-size: 10px;
+  }
+
+  .top-music-controls {
+    gap: 1px;
+  }
+
+  .top-music-btn {
+    width: 34px;
+    height: 42px;
+  }
+
+  .top-music-btn.music-play-btn {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .top-music-wrap *,
+  .top-music-wrap *::before,
+  .top-music-wrap *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
