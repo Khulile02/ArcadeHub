@@ -8,7 +8,7 @@ import {
   clearSnakeBestScores,
 } from "../../Features/Games/Game4/snakeStorage";
 
-import "./hub.css";
+import "./Hub.css";
 
 // ==========================================
 // GAME COLLECTION
